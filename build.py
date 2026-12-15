@@ -92,6 +92,10 @@ def fetch_latest(n=4):
             u = (it.findtext("link") or "").strip()
             d = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
             s = (it.findtext("description") or "").strip()
+            s = html.unescape(__import__("re").sub(r"<[^>]+>", "", s)).strip()
+            enc = it.find("enclosure")
+            if enc is not None and "audio" in (enc.get("type") or ""):
+                continue  # puntate del podcast: qui vogliamo solo gli articoli
             if t and u:
                 out.append((d, t, u, s))
             if len(out) == n:
