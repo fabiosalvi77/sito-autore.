@@ -1,0 +1,5 @@
+dist/
+preview/
+.netlify
+__pycache__/
+*.zip
