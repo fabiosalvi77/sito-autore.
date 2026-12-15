@@ -1,32 +1,27 @@
 name: Aggiorna articoli Neolingua
 
-# Ogni mattina legge il feed di Substack. Se ci sono pezzi nuovi aggiorna
-# data/posts.json e fa un commit: Netlify vede il commit e ripubblica il sito.
+# Substack blocca le richieste che arrivano dai server di GitHub, ma non quelle
+# di Netlify. Quindi ogni mattina questa azione fa solo un piccolo commit:
+# Netlify lo vede, rigenera il sito e durante la build legge il feed di Substack.
 on:
   schedule:
-    - cron: "0 6 * * *"   # 07:00 ora italiana (inverno)
+    - cron: "0 6 * * *"   # 07:00 ora italiana (inverno), 08:00 in estate
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  aggiorna:
+  rigenera:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python3 build.py --update-posts
-      - name: Commit se cambiato
+      - name: Commit giornaliero per far ripartire Netlify
         run: |
-          if git diff --quiet -- data/posts.json; then
-            echo "Nessun articolo nuovo"
-          else
-            git config user.name "aggiorna-articoli"
-            git config user.email "actions@users.noreply.github.com"
-            git add data/posts.json
-            git commit -m "Aggiorna articoli Neolingua"
-            git push
-          fi
+          mkdir -p data
+          date -u +"%Y-%m-%dT%H:%MZ" > data/ultima-rigenerazione.txt
+          git config user.name "aggiorna-articoli"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ultima-rigenerazione.txt
+          git commit -m "Rigenerazione giornaliera (articoli Neolingua)"
+          git push
