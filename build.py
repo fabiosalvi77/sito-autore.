@@ -128,6 +128,7 @@ def itdate(d):
 PAGES = {
     "home": "", "pdp": "libri/parole-di-plastica/", "fpd": "libri/finalmente-puoi-dirlo/",
     "libri": "libri/", "progetti": "progetti/", "neolingua": "neolingua/", "chi": "chi-sono/",
+    "privacy": "privacy/",
 }
 
 def absurl(key):
@@ -249,7 +250,7 @@ def page(c, title, desc, body, jsonld, og_image="img/og.jpg", og_type="website")
 <li><a href="{AMAZON_AUTHOR}" rel="me">Pagina autore Amazon</a></li>
 <li><a href="{FPD_SITE}">finalmentepuoidirlo.it</a></li>
 </ul></div>
-<p class="small" style="grid-column:1/-1;margin:16px 0 0">© {date.today().year} Fabio Salvi. Questo sito non usa cookie né sistemi di tracciamento. I link ad Amazon portano alle schede dei libri.</p>
+<p class="small" style="grid-column:1/-1;margin:16px 0 0">© {date.today().year} Fabio Salvi. Questo sito non usa cookie né sistemi di tracciamento. <a href="{c.href('privacy')}" style="text-decoration:underline">Informativa privacy</a></p>
 </div></footer>
 </body>
 </html>
@@ -589,6 +590,52 @@ def chi():
              "dateModified": TODAY}, PERSON, crumbs_ld(trail))
     return page(c, "Chi sono", "Fabio Salvi: laureato in psicologia, oltre vent'anni nelle risorse umane, autore di Neolingua, Parole di plastica e Finalmente puoi dirlo, attore teatrale amatoriale.", body, jl, og_image="img/fabio-salvi.jpg", og_type="profile")
 
+def privacy():
+    c = Ctx("privacy")
+    trail = [("Home", "home"), ("Privacy", "privacy")]
+    body = head(c, trail, "Privacy", "Informativa sul trattamento dei dati personali (art. 13 del Regolamento UE 2016/679, GDPR). Ultimo aggiornamento: 16 dicembre 2026.") + f"""
+<section class="prose"><div class="wrap" style="max-width:760px">
+<h2>In breve</h2>
+<p>Questo sito non usa cookie, non usa strumenti di statistica o di profilazione, non ha moduli da compilare e non incorpora contenuti di altri siti (niente video, player o pulsanti social caricati da terzi). Anche i caratteri tipografici sono ospitati qui, senza richieste a Google o ad altri servizi. Per questo non trovi nessun banner sui cookie: non c'è niente su cui chiederti il consenso.</p>
+<p>Restano due casi in cui passano dati personali, descritti qui sotto: i dati tecnici di navigazione che ogni sito riceve e le email che decidi di mandarmi.</p>
+
+<h2>Titolare del trattamento</h2>
+<p>Fabio Salvi. Per qualsiasi richiesta sulla privacy: <a href="mailto:{EMAIL}?subject=Privacy">{EMAIL}</a>.</p>
+
+<h2>1. Dati di navigazione</h2>
+<p>Quando visiti una pagina, il server che ospita il sito riceve automaticamente alcune informazioni tecniche: indirizzo IP, data e ora della richiesta, pagina richiesta, tipo di browser e sistema operativo, sito di provenienza. Servono a far funzionare il sito, a proteggerlo da abusi e a risolvere problemi tecnici. Non li uso per identificarti né per profilarti.</p>
+<ul>
+<li><b>Base giuridica:</b> legittimo interesse a gestire un sito sicuro e funzionante (art. 6, par. 1, lett. f GDPR).</li>
+<li><b>Chi li tratta:</b> il sito è ospitato da Netlify, Inc. (San Francisco, Stati Uniti), che agisce come responsabile del trattamento in base al proprio accordo sul trattamento dei dati. Netlify aderisce al Data Privacy Framework UE-USA, che consente il trasferimento dei dati negli Stati Uniti sulla base della decisione di adeguatezza della Commissione europea (art. 45 GDPR). Informativa di Netlify: <a href="https://www.netlify.com/privacy/">netlify.com/privacy</a>.</li>
+<li><b>Conservazione:</b> i registri tecnici sono conservati dal fornitore per il tempo limitato previsto dalle sue procedure di sicurezza, poi cancellati.</li>
+</ul>
+
+<h2>2. Email che mi scrivi</h2>
+<p>Se mi scrivi all'indirizzo indicato nel sito, tratto il tuo indirizzo email, il nome se lo indichi e il contenuto del messaggio, solo per leggerti e risponderti.</p>
+<ul>
+<li><b>Base giuridica:</b> il tuo stesso invio e il legittimo interesse a rispondere (art. 6, par. 1, lett. b e f GDPR). Se mi scrivi per una presentazione o una collaborazione, anche l'esecuzione di misure precontrattuali.</li>
+<li><b>Chi li tratta:</b> i fornitori del servizio di posta elettronica che uso, come responsabili del trattamento.</li>
+<li><b>Conservazione:</b> per il tempo necessario alla corrispondenza. Puoi chiedere in qualsiasi momento che i tuoi messaggi vengano cancellati.</li>
+</ul>
+<p>Non uso il tuo indirizzo per newsletter o comunicazioni che non hai chiesto, e non lo cedo a nessuno.</p>
+
+<h2>Cookie</h2>
+<p>Il sito non installa cookie, né tecnici né di profilazione, e non usa tecnologie simili come pixel o archiviazione locale del browser.</p>
+
+<h2>Link ad altri siti</h2>
+<p>Il sito contiene semplici link verso Amazon, Substack, Spotify e altri siti. Finché non ci clicchi, quei servizi non ricevono nulla da qui. Quando li apri, vale l'informativa privacy di ciascuno di loro.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere in qualsiasi momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne il trattamento, riceverne una copia o opporti al trattamento (artt. 15-22 GDPR), scrivendo a <a href="mailto:{EMAIL}?subject=Privacy">{EMAIL}</a>. Rispondo entro un mese.</p>
+<p>Se ritieni che i tuoi dati siano trattati in modo non conforme, puoi presentare reclamo al <a href="https://www.garanteprivacy.it/">Garante per la protezione dei dati personali</a>.</p>
+
+<h2>Modifiche</h2>
+<p>Se il sito cambia (per esempio se un giorno aggiungessi statistiche o una newsletter), aggiornerò questa pagina e la data in alto prima che la modifica entri in funzione.</p>
+</div></section>"""
+    jl = ld({"@type": "WebPage", "url": absurl("privacy"), "name": "Privacy", "inLanguage": "it",
+             "dateModified": "2026-12-16", "about": {"@id": PERSON_ID}}, crumbs_ld(trail))
+    return page(c, "Privacy", "Informativa privacy del sito di Fabio Salvi: niente cookie, niente tracciamento, cosa succede ai dati di navigazione e alle email.", body, jl)
+
 def notfound():
     c = Ctx("home")
     body = f"""<section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)">
@@ -622,8 +669,8 @@ def llms():
 """
 
 def sitemap():
-    keys = ["home", "pdp", "fpd", "libri", "progetti", "neolingua", "chi"]
-    pr = {"home": "1.0", "pdp": "0.9"}
+    keys = ["home", "pdp", "fpd", "libri", "progetti", "neolingua", "chi", "privacy"]
+    pr = {"home": "1.0", "pdp": "0.9", "privacy": "0.2"}
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"<url><loc>{absurl(k)}</loc><lastmod>{TODAY}</lastmod><priority>{pr.get(k, '0.7')}</priority></url>\n" for k in keys) + "</urlset>\n"
 
@@ -708,7 +755,7 @@ def main():
     if os.path.exists(OUT):
         shutil.rmtree(OUT)
     shutil.copytree(SRC, OUT)
-    gen = {"home": home, "pdp": pdp, "fpd": fpd, "libri": libri, "progetti": progetti, "neolingua": neolingua, "chi": chi}
+    gen = {"home": home, "pdp": pdp, "fpd": fpd, "libri": libri, "progetti": progetti, "neolingua": neolingua, "chi": chi, "privacy": privacy}
     for k, fn in gen.items():
         write(PAGES[k] + "index.html", fn())
     write("404.html", notfound())
