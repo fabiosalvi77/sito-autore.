@@ -614,7 +614,7 @@ def privacy():
 <p>Se mi scrivi all'indirizzo indicato nel sito, tratto il tuo indirizzo email, il nome se lo indichi e il contenuto del messaggio, solo per leggerti e risponderti.</p>
 <ul>
 <li><b>Base giuridica:</b> il tuo stesso invio e il legittimo interesse a rispondere (art. 6, par. 1, lett. b e f GDPR). Se mi scrivi per una presentazione o una collaborazione, anche l'esecuzione di misure precontrattuali.</li>
-<li><b>Chi li tratta:</b> i fornitori del servizio di posta elettronica che uso, come responsabili del trattamento.</li>
+<li><b>Chi li tratta:</b> la casella di posta è fornita da Register S.p.A. (Register.it, viale della Giovine Italia 17, Firenze), che agisce come responsabile del trattamento. Informativa di Register.it: <a href="https://www.register.it/company/legal/informativa-privacy/">register.it/company/legal/informativa-privacy</a>.</li>
 <li><b>Conservazione:</b> per il tempo necessario alla corrispondenza. Puoi chiedere in qualsiasi momento che i tuoi messaggi vengano cancellati.</li>
 </ul>
 <p>Non uso il tuo indirizzo per newsletter o comunicazioni che non hai chiesto, e non lo cedo a nessuno.</p>
