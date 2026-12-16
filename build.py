@@ -596,7 +596,7 @@ def privacy():
     body = head(c, trail, "Privacy", "Informativa sul trattamento dei dati personali (art. 13 del Regolamento UE 2016/679, GDPR). Ultimo aggiornamento: 16 dicembre 2026.") + f"""
 <section class="prose"><div class="wrap" style="max-width:760px">
 <h2>In breve</h2>
-<p>Questo sito non usa cookie, non usa strumenti di statistica o di profilazione, non ha moduli da compilare e non incorpora contenuti di altri siti (niente video, player o pulsanti social caricati da terzi). Anche i caratteri tipografici sono ospitati qui, senza richieste a Google o ad altri servizi. Per questo non trovi nessun banner sui cookie: non c'è niente su cui chiederti il consenso.</p>
+<p>Questo sito non usa cookie, non usa strumenti di statistica o di profilazione, non ha moduli da compilare e non incorpora contenuti di altri siti (niente video, player o pulsanti social). Anche i caratteri tipografici sono ospitati qui, senza richieste a Google o ad altri servizi. Per questo non trovi nessun banner sui cookie: non c'è niente su cui chiederti il consenso.</p>
 <p>Restano due casi in cui passano dati personali, descritti qui sotto: i dati tecnici di navigazione che ogni sito riceve e le email che decidi di mandarmi.</p>
 
 <h2>Titolare del trattamento</h2>
@@ -620,7 +620,8 @@ def privacy():
 <p>Non uso il tuo indirizzo per newsletter o comunicazioni che non hai chiesto, e non lo cedo a nessuno.</p>
 
 <h2>Cookie</h2>
-<p>Il sito non installa cookie, né tecnici né di profilazione, e non usa tecnologie simili come pixel o archiviazione locale del browser.</p>
+<p>Il sito non installa cookie, né tecnici né di profilazione, e non usa pixel o altri strumenti di tracciamento.</p>
+<p>Il fornitore dell'hosting può mostrare in basso a destra un piccolo riquadro «Powered by Netlify». Secondo la documentazione di Netlify non fa richieste di rete e non raccoglie dati. Se scegli di nasconderlo, la tua scelta viene salvata solo nella memoria locale del tuo browser, su questo dominio, per non mostrartelo di nuovo: è un'informazione che resta sul tuo dispositivo e che non arriva né a me né a Netlify.</p>
 
 <h2>Link ad altri siti</h2>
 <p>Il sito contiene semplici link verso Amazon, Substack, Spotify e altri siti. Finché non ci clicchi, quei servizi non ricevono nulla da qui. Quando li apri, vale l'informativa privacy di ciascuno di loro.</p>
